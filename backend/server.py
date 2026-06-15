@@ -702,9 +702,11 @@ async def live_pest_risk_all():
 @v1.get("/live/pest-risk/map")
 async def live_pest_risk_map():
     """Map-ready: the 12 polygon districts coloured by their live max pest-risk score."""
+    import asyncio
+    items = list(GEOJSON_DISTRICT_TO_MODEL.items())
+    results = await asyncio.gather(*[get_district_pest_risk(k) for _, k in items])
     out = []
-    for d_id, model_key in GEOJSON_DISTRICT_TO_MODEL.items():
-        res = await get_district_pest_risk(model_key)
+    for (d_id, model_key), res in zip(items, results):
         lat, lng = DISTRICT_COORDS.get(model_key, (None, None))
         out.append({
             "district_id": d_id,

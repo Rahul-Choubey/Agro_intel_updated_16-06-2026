@@ -69,3 +69,18 @@ Plus a "Ask AgroIntel" natural-language query feature, molecule catalog, and a d
 - Services healthy; DB auto-seeded (districts=13, AI=35, products=50, pests=10, users=2). Login + Ask AgroIntel (Claude) verified.
 - **Testing: 100% pass** (26/26 backend pytest; all frontend flows). Only cosmetic console warnings (option<span> hydration, recharts initial size) — non-blocking.
 - Status: **App running exactly as originally built. Awaiting user go-ahead before new features.**
+
+---
+
+## Feature: Real Model Integration + Live Weather Pest-Risk — 2026-06-15
+**Ingested** `data/agrointel_results.json` (validated DPPQS/ICAR demand model) into MongoDB on startup (idempotent): `model_validation`, `model_punjab_forecast`, `model_district_estimates` (21), `model_molecule_estimates` (Fazilka/Bathinda/Sangrur), `model_seasonal_profile` (3).
+
+**New backend endpoints** (`/api/v1`): `/model/forecast`, `/model/validation`, `/model/districts(?pesticide_type=)`, `/model/districts/{name}`, `/model/molecules/{name}`, `/model/seasonal/{name}`, `/model/counts`; live weather: `/live/pest-risk`, `/live/pest-risk/map`, `/live/pest-risk/{name}`, `/live/weather/{name}`.
+
+**Live weather**: Open-Meteo (server-side, no key), 6h in-memory cache, concurrent fetch. Pest-risk = disease-triangle rules engine (temp≤4 + humidity≤3 + month≤2 + soil-moisture≤1, cap 10) for BPH/Whitefly/Pink Bollworm/YSB/Aphids.
+
+**Ask AgroIntel**: rewritten intents A–H (district_targeting, district_forecast, punjab_forecast, top_molecules, top_districts, seasonal_timing, pest_risk live, esg_check) + molecule_recommendation + honest `unknown`. LLM classifies only; numbers are deterministic (no fabrication). Honesty labels enforced: estimated·DPPQS / validated ~4% / crop-calendar pattern / live weather signal.
+
+**Frontend**: Pest Intelligence page now live (21-district selector, weather readout, per-pest live cards); Dashboard "Pest Risk" map uses `/live/pest-risk/map`; Settings has a validated-forecast trust card; Ask panel chips + honesty footnote updated.
+
+**Testing**: iteration_3 = 100% (50/50 backend pytest, all UI flows). Out-of-scope/uncovered-district queries return honest "I don't have that data" with NO fabricated numbers. Only non-blocking item: Carto basemap tiles fail in preview iframe (worker postMessage) — data polygon layer renders fine; pre-existing/environmental.
