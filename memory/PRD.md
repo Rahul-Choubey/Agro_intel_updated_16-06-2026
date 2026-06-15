@@ -1,0 +1,61 @@
+# AgroIntel — Product Requirements Document
+
+## Original Problem Statement
+Build **AgroIntel** — a B2B market-intelligence platform for the Indian agrochemical (pesticide) industry, anchored on real district-level Punjab pesticide consumption data. Three core outputs:
+1. **Demand & Stock Placement Intelligence** — forecast molecule demand per district + recommend stock priorities.
+2. **Pest-to-Molecule Recommendation** — ESG-aware ranked molecule recommendations for forecasted pest outbreaks.
+3. **ESG & Regulatory Pre-Check** — Green/Amber/Red compliance score with explainable rules for any molecule × export market.
+
+Plus a "Ask AgroIntel" natural-language query feature, molecule catalog, and a dashboard map.
+
+## Architecture (delivered)
+- **Backend**: FastAPI on `/api/v1/*` with MongoDB (Motor async). 25+ endpoints. Idempotent seed on startup.
+- **Frontend**: React (CRA) + react-router + TanStack Query + MapLibre (imperative + react-map-gl Markers) + Recharts + Phosphor icons + Tailwind. Dark "data terminal" theme (Acid Chartreuse #C4F135 primary).
+- **Auth**: JWT Bearer (PyJWT + bcrypt). Two roles (`admin`, `analyst`).
+- **LLM**: Claude Sonnet 4.5 via Emergent Universal LLM key. Intent-routed to safe read-only Mongo queries.
+- **ESG engine**: 8-rule deterministic engine (`/app/backend/app/esg.py`).
+- **Map**: Real Punjab district polygons (simplified to 3-decimal precision, 7.7 KB) with on-map district name labels.
+
+## User Personas
+- **Sales Head** (analyst) — wants per-district demand + stock placement priorities.
+- **Regulatory Lead** (analyst) — runs ESG audits before pushing molecules to export markets.
+- **Strategy Planner** (admin) — needs portfolio audits and oversight of demo data.
+
+## What's been implemented — 2026-06-02
+### Initial MVP
+- Auth (register/login/me + roles), 35 active ingredients, 50 products, 13 districts, 15 crops, 10 pests, 8 ESG rules, 140 regulatory rows, 80 MRL rows.
+- Six application views + chat panel — all functional.
+- Backend: 26/26 tests passed in iteration_1.
+
+### Polish round (same day)
+- **Real Punjab GeoJSON**: replaced placeholder hex polygons with real district boundaries; on-map labels for each district.
+- **Units fix**: Consumption values now consistently displayed in **₹ Crore** across Dashboard, District panel and Molecule Detail charts. Realistic Punjab total ≈ ₹3,528 Cr.
+- **Stock reasoning is dynamic**: per-district reasoning now references the actual top pest pressure (e.g., "Whitefly SEVERE 10.0/10"), forecast demand index (HIGH / MEDIUM / LOW) and ESG positioning per molecule × jurisdiction. No more templated copy.
+- Frontend testid coverage tightened (`tab-overview` etc, `ask-answer`).
+
+## Verified end-to-end flows
+- Login → Dashboard → click district → slide-in panel ✅
+- Chlorpyrifos → EU ESG: **RED, 15/100** (PAN_HHP, EU_BANNED, MRL_EXCEEDED, INDIA_RESTRICTED) ✅
+- Pymetrozine → EU ESG: **GREEN, 100/100** (no rules fired) ✅
+- Portfolio audit (5 molecules): donut + items table ✅
+- Ask AgroIntel: "Top 5 in Bathinda", "BPH highest-risk districts", "Is Chlorpyrifos EU-safe?" all working via Claude Sonnet 4.5 intent routing ✅
+- Molecule detail tabs: Overview / Consumption (₹ Cr) / Regulatory (IN/EU/US/JP color-coded) / Forecast (line + CI band) / Products / Pests ✅
+- Stock placement: per-district reasoning grounded in real pest + demand data ✅
+
+## Backlog (P1 / P2)
+- Persist ESG audit log table view for admins (rows already logged in `esg_decision_log`).
+- Stream Ask AgroIntel responses (SSE) for faster TTFB.
+- Multi-state expansion (Haryana / Maharashtra / Telangana).
+- Watchlists / saved portfolios per user.
+- Weather-driven pest risk recompute.
+- Weekly email digest of stock-priority changes.
+
+## Demo flow (working end-to-end)
+1. Log in as `analyst@agrointel.in / Analyst@123`.
+2. Dashboard map renders all 12 Punjab districts with names; toggle Pest Risk → Sangrur / Ludhiana / Jalandhar light up SEVERE.
+3. Click Bathinda → slide-in panel: top molecules + Whitefly/PBW/Jassids SEVERE.
+4. `/molecules` → click Chlorpyrifos → Regulatory tab shows EU: banned (red).
+5. `/esg` → Chlorpyrifos × EU → RED, score 15/100, 4 rules fired. Portfolio audit on 5 molecules → donut 60/20/20.
+6. `/pest-intelligence` → BPH → Pymetrozine top pick (ESG-safe rotation).
+7. `/stock` → Imidacloprid → unique reasoning per district referencing real pest + forecast.
+8. "Ask AgroIntel" → "Top 5 molecules in Bathinda by value" → table answer.

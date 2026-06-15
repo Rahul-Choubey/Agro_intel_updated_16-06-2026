@@ -1,0 +1,73 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 4: Swiss & High-Contrast (Technical Data Art variant)",
+  "colors": {
+    "background": "#09090B",
+    "surface": "#121214",
+    "surface_elevated": "#18181B",
+    "border": "#27272A",
+    "primary": "#C4F135",
+    "primary_hover": "#A3E635",
+    "text_main": "#F4F4F5",
+    "text_muted": "#A1A1AA",
+    "esg_green": "#10B981",
+    "esg_amber": "#F59E0B",
+    "esg_red": "#EF4444"
+  },
+  "typography": {
+    "font_families": {
+      "heading": "Chivo, sans-serif",
+      "body": "IBM Plex Sans, sans-serif",
+      "mono": "IBM Plex Mono, monospace"
+    },
+    "rules": [
+      "H1-H2 must use tracking-tight and leading-none.",
+      "Data values and numbers MUST use IBM Plex Mono.",
+      "Overlines must be uppercase, text-xs, tracking-[0.2em] with text_muted."
+    ]
+  },
+  "layout_and_spacing": {
+    "dashboard_grid": "The 'Control Room' Grid - gap-4, dense packing, h-full on children.",
+    "map_integration": "MapLibre should be the hero background for the Dashboard view, with KPI cards and district panels floating over it using backdrop-blur-xl bg-zinc-950/80 and 1px border-white/10.",
+    "sidebar": "Left sidebar should be distinctly separated, solid #09090B background, 1px right border border-zinc-800.",
+    "padding_scale": "Use tight padding (p-3 or p-4) inside data widgets to maximize information density.",
+    "border_radius": "Use sharp edges or very subtle rounded-sm (2px) to maintain the technical terminal feel."
+  },
+  "surface_strategies": {
+    "kpi_cards": "Glassmorphism over map: bg-black/60 backdrop-blur-xl border border-white/10. Subtle hover lift (-translate-y-0.5).",
+    "tables": "Grid Borders: border-collapse, visible grid lines border-white/10, no rounded corners inside table.",
+    "badges": "Tactile tags with 1px border. ESG Badges must glow slightly on hover.",
+    "buttons": "Primary actions use Acid Chartreuse (#C4F135) with black text. Sharp corners (rounded-sm)."
+  },
+  "components": {
+    "kpi_summary": "Top row floating over map. 4 columns. Values in Mono font. Trend indicators in ESG colors.",
+    "district_slide_in": "Right-aligned fixed panel, 400px wide. Contains 'Top molecules' bar chart (Recharts) and 'Pest Risks'.",
+    "molecules_table": "Shadcn Table. Dense. ESG status represented by small glowing dots (w-2 h-2 rounded-full).",
+    "esg_compliance_checker": "Form layout with strict Grid hierarchy. Result shows large text (Green/Amber/Red) and a rules-fired table.",
+    "ask_agrointel_chat": "Right slide-out. Retro-futuristic 'Terminal' look inside the chat. Background #09090B, borders #C4F135/30, monospace for 'How I interpreted this'."
+  },
+  "motion_and_interactions": {
+    "hover": "Interactive elements must change border color to primary (#C4F135) and text to white.",
+    "transitions": "Use transition-all duration-200 ease-out for all hover states.",
+    "map_interaction": "Clicking district on map triggers slide-in panel with staggered entrance animation for internal content."
+  },
+  "icons_and_assets": {
+    "icon_library": "@phosphor-icons/react",
+    "icon_style": "Duotone or bold depending on emphasis. Use Acid Chartreuse for active icons.",
+    "image_urls": {
+      "login_background": {
+        "url": "https://images.unsplash.com/photo-1535379453347-1ffd615e2e08?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHwxfHxmYXJtaW5nJTIwYWdyaWN1bHR1cmUlMjBhZXJpYWwlMjB2aWV3JTIwZHJvbmV8ZW58MHx8fHwxNzgwNDE2NzQxfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Aerial view of farming fields. Use as a dramatic, darkened background for the Login page (opacity 20% over black)."
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "Install required fonts: Chivo, IBM Plex Sans, IBM Plex Mono from Google Fonts.",
+    "Install @phosphor-icons/react.",
+    "For the Dashboard Map view, position the MapLibre component as absolute inset-0 or large central block, and overlay the KPI cards and Slide-in panels using absolute positioning, z-index, and backdrop-blur.",
+    "Apply the Acid Chartreuse (#C4F135) strictly for primary CTA, active navigation, and critical highlights. Do not overuse it.",
+    "Ensure all ESG statuses (Green, Amber, Red) use the specified hex codes and include a subtle drop shadow to glow against the dark background.",
+    "Use standard HTML/Tailwind for the 'Control Room' grid layout, avoiding Shadcn layout containers if they constrain the design.",
+    "Include data-testid on all interactive elements."
+  ]
+}

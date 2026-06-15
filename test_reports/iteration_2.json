@@ -1,0 +1,36 @@
+{
+  "summary": "Full backend + frontend regression on AgroIntel (re-imported app). 26/26 backend pytest tests passed across auth, reference data, molecules, maps, ESG, recommendations, ask, and admin. UI smoke tested end-to-end: login (admin valid + invalid creds error), dashboard map with metric toggle and KPI row, molecules list -> detail, ESG checker (Chlorpyrifos+EU -> RED), pest intelligence, stock placement, settings (admin counts visible & correct), and Ask AgroIntel panel returning real Mongo-backed answer via Emergent Claude LLM. All seeded data counts match spec (districts=13, AI=35, products=50, pests=10, etc.).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "ESG Checker (/esg)", "issues": ["React hydration warning: <span> cannot be a child of <option> (from visual-editor x-excluded spans injected into <option> in molecule <select>). Non-blocking but noisy in console. Source: ESGChecker.jsx line 95."]},
+      {"screen": "Molecule Detail charts container", "issues": ["Recharts warning 'width(-1) and height(-1) of chart should be greater than 0' — chart container momentarily has 0 size before render. Cosmetic, charts still display."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(Optional) Suppress visual-editor <span> injection inside <option> elements to clean React hydration warning on /esg page.",
+    "(Optional) Ensure recharts ResponsiveContainer has explicit minHeight to avoid initial width(-1)/height(-1) warning."
+  ],
+  "critical_code_review_comments": [
+    "server.py is a single large file under /app/backend; consider splitting routers per resource for maintainability (not blocking).",
+    "Logout flow uses window.location.href='/login' which works but does a full reload; SPA navigate would be smoother.",
+    "ESG /esg/log accepts arbitrary payload; consider stricter Pydantic validation on rules_fired entries (currently accepts any dict)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "Admin: admin@agrointel.in / Admin@123 ; Analyst: analyst@agrointel.in / Analyst@123 (read from /app/memory/test_credentials.md and /app/backend/.env).",
+  "seed_data_creation": "No new seed data created. Existing seed via backend startup verified: districts=13, crops=15, active_ingredients=35, products=50, pests=10, consumption=975, forecasts=2160, pest_risk=1440, esg_rules=8, mrl=80, regulatory_status=140, molecule_recommendations=38, stock_recommendations=120, users=3.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend tests live at /app/backend/tests/backend_test.py and are pytest-based; run with `pytest /app/backend/tests/backend_test.py -v`. Frontend uses /api/v1 prefix (not /api). Ask AgroIntel intent classifier uses Emergent LLM key (Claude); first call after cold start can take ~3-5s. The dashboard KPI 'DISTRICTS: 12' is correct (13 district rows include 'Punjab (State Total)' aggregate). Logout-btn click during Playwright was unreliable when Ask panel was open (panel overlay covers top-right header); close Ask panel first or click logout via JS dispatch.",
+  "rca_of_the_issue": "N/A — no bugs found. App is fully functional after re-import."
+}
