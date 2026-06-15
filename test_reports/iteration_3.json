@@ -1,0 +1,38 @@
+{
+  "summary": "Iteration 3: Validated the new real-model forecast (DPPQS) + live weather pest-risk + Ask AgroIntel intent feature set on AgroIntel. 50/50 pytest cases pass (24 new + 26 regression). UI verified end-to-end against external REACT_APP_BACKEND_URL — login, dashboard metric toggle with Live pest-risk source note, Pest Intelligence (21 districts, weather + per-pest live cards), Settings model card (5,152.6 MT, ~4%), Ask AgroIntel chips with honesty footnote and real model-backed answer. No fabricated numbers for out-of-scope or uncovered districts (Ludhiana/Delhi/Mars). All honesty labels (estimated · modeled from official DPPQS data, validated, crop-calendar pattern, live signal) present.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Dashboard map", "issues": ["MapLibre-GL basemap tiles (basemaps.cartocdn.com/dark_nolabels/*) fail with 'Failed to execute postMessage on Window: Request object could not be cloned' worker errors in the preview environment. The choropleth/district polygon layer (the actual data layer) still renders correctly, so this is a cosmetic backdrop issue only. Likely a dev-preview-environment CSP/worker-clone constraint, not an app bug."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/backend/tests/test_model_and_live.py",
+    "/app/test_reports/pytest/iter3_full.xml"
+  ],
+  "action_items": [
+    "(Optional, low priority) Investigate maplibre worker postMessage failures on Carto basemap tiles in the preview iframe. The polygon data layer is fine; only the grey backdrop tiles fail."
+  ],
+  "critical_code_review_comments": [
+    "server.py is now ~745 lines — consider splitting into routers per resource (auth/molecules/model/live/ask) for maintainability. Not blocking.",
+    "/api/v1/live/pest-risk/map iterates GEOJSON_DISTRICT_TO_MODEL serially calling get_district_pest_risk for 12 districts. First cold call can be slow; consider asyncio.gather for parallel Open-Meteo fetches.",
+    "Several /model/* endpoints raise 404 with district name in detail (good honesty); ensure consistent JSON shape for client to render the honest 'covered: Fazilka, Bathinda, Sangrur' message."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py (only updated the default BASE_URL fallback to the current external host; logic unchanged)",
+    "/app/backend/tests/test_model_and_live.py (new — 24 pytest cases for /model/*, /live/* and /ask intents)"
+  ],
+  "success_rate": {"backend": "100% (50/50)", "frontend": "100%"},
+  "test_credentials": "Admin: admin@agrointel.in / Admin@123 ; Analyst: analyst@agrointel.in / Analyst@123 (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "No new seed data. Backend startup seeds users and reference data, then ingests /app/backend/data/agrointel_results.json into model_punjab_forecast/model_validation/model_district_estimates(21)/model_molecule_estimates(3: Fazilka/Bathinda/Sangrur)/model_seasonal_profile(3) idempotently.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend regression: pytest /app/backend/tests/ -v. Frontend external URL: https://agrointel-dev.preview.emergentagent.com (set in /app/frontend/.env). Honesty labels to look for in Ask answers: 'estimated · modeled from official DPPQS', 'validated', 'crop-calendar pattern', 'live signal' / 'Open-Meteo'. Live weather is real: with the system clock at 2026-06-15, June -> warm/dry, so Whitefly + Pink Bollworm score higher than rice pests — that is expected. Dashboard requires ~5s to fully load KPIs and choropleth — first metric-* selector query needs `wait_for_timeout(5000)` after login.",
+  "rca_of_the_issue": "N/A — feature builds verified, all honesty constraints respected. Map basemap tile issue is environment/worker-postMessage, not app code."
+}

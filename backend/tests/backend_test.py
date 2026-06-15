@@ -6,7 +6,7 @@ import uuid
 import pytest
 import requests
 
-BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "https://confident-jennings-5.preview.emergentagent.com").rstrip("/")
+BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "https://agrointel-dev.preview.emergentagent.com").rstrip("/")
 API = f"{BASE_URL}/api/v1"
 
 ANALYST = {"email": "analyst@agrointel.in", "password": "Analyst@123"}

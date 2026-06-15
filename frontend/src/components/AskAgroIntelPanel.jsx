@@ -3,11 +3,13 @@ import { api } from "@/lib/api";
 import { X, PaperPlaneTilt, Sparkle, CaretDown } from "@phosphor-icons/react";
 
 const EXAMPLES = [
-  "Top 5 molecules in Bathinda by value",
-  "Is Chlorpyrifos EU-safe?",
-  "Which districts have highest BPH risk next month?",
-  "Forecast Imidacloprid demand in Ludhiana",
-  "Recommend molecules for Whitefly on cotton",
+  "Which districts should I target for insecticides?",
+  "What's Punjab's pesticide forecast?",
+  "Top molecules in Bathinda",
+  "Pest risk in Sangrur right now?",
+  "Demand forecast for Ludhiana",
+  "Highest-demand districts?",
+  "Is Chlorpyriphos EU-safe?",
 ];
 
 export default function AskAgroIntelPanel({ open, onClose }) {
@@ -128,6 +130,9 @@ export default function AskAgroIntelPanel({ open, onClose }) {
       </div>
 
       <div className="border-t border-zinc-800 p-3">
+        <div className="text-[10px] text-zinc-600 font-mono-data mb-2" data-testid="ask-honesty-note">
+          District &amp; molecule figures are <span className="text-zinc-400">estimates</span> · modeled from official DPPQS data. State forecast is validated (~4%). Pest risk is live weather.
+        </div>
         <form
           onSubmit={(e) => {
             e.preventDefault();

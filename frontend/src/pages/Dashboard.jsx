@@ -26,8 +26,9 @@ export default function Dashboard() {
     queryFn: async () => (await api.get("/consumption/map?metric=value")).data,
   });
   const { data: pestMap } = useQuery({
-    queryKey: ["pest-risk-map"],
-    queryFn: async () => (await api.get("/pest-risk/map")).data,
+    queryKey: ["live-pest-risk-map"],
+    queryFn: async () => (await api.get("/live/pest-risk/map")).data,
+    refetchInterval: 1000 * 60 * 30,
   });
   const { data: stockMap } = useQuery({
     queryKey: ["stock-map", selectedAi],
@@ -209,7 +210,13 @@ export default function Dashboard() {
       <div className="absolute top-4 left-4 glass px-4 py-3 rounded-sm max-w-md" data-testid="dashboard-title">
         <div className="overline">Punjab Pesticide Intelligence</div>
         <div className="font-display font-bold tracking-tight text-lg mt-0.5">Live operational map</div>
-        <div className="text-[11px] text-zinc-500 mt-1">Source: public agricultural data (2024)</div>
+        <div className="text-[11px] text-zinc-500 mt-1" data-testid="dashboard-source-note">
+          {metric === "pest_risk"
+            ? "Live pest risk · Open-Meteo weather signal"
+            : metric === "stock"
+            ? "Stock priority · estimated · modeled from official DPPQS data"
+            : "Consumption · estimated · modeled from official DPPQS data"}
+        </div>
       </div>
 
       {/* Top-right: metric toggle */}

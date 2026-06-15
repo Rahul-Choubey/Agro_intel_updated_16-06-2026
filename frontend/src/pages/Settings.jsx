@@ -14,6 +14,11 @@ export default function Settings() {
     enabled: isAdmin,
   });
 
+  const { data: model } = useQuery({
+    queryKey: ["model-forecast"],
+    queryFn: async () => (await api.get("/model/forecast")).data,
+  });
+
   async function reseed() {
     if (!window.confirm("Reseed demo data? This will replace all reference + market data (users are preserved).")) return;
     setReseeding(true);
@@ -41,6 +46,42 @@ export default function Settings() {
           <Field label="Role" value={user?.role} />
         </div>
       </div>
+
+      {model?.forecast && (
+        <div className="border border-zinc-800 rounded-sm p-4 mb-6" data-testid="model-card">
+          <div className="overline mb-1">Forecast model</div>
+          <div className="text-sm text-zinc-400 mb-3">
+            Validated demand model on official Govt. of India (DPPQS) data + ICAR dose rates.
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+            <div className="border border-zinc-800 rounded-sm px-3 py-2" data-testid="model-forecast-mt">
+              <div className="overline">Punjab {model.forecast.forecast_year}</div>
+              <div className="font-mono-data text-lg text-[#C4F135]">{model.forecast.forecast_mt?.toLocaleString()} MT</div>
+              <div className="text-[10px] text-zinc-500">validated forecast</div>
+            </div>
+            <div className="border border-zinc-800 rounded-sm px-3 py-2" data-testid="model-range">
+              <div className="overline">Range</div>
+              <div className="font-mono-data text-sm">{model.forecast.lower?.toLocaleString()}–{model.forecast.upper?.toLocaleString()}</div>
+              <div className="text-[10px] text-zinc-500">MT (80% band)</div>
+            </div>
+            <div className="border border-zinc-800 rounded-sm px-3 py-2" data-testid="model-accuracy">
+              <div className="overline">Median error</div>
+              <div className="font-mono-data text-lg text-emerald-400">~{model.validation?.median_error_pct}%</div>
+              <div className="text-[10px] text-zinc-500">across 13 states</div>
+            </div>
+            <div className="border border-zinc-800 rounded-sm px-3 py-2" data-testid="model-punjab-error">
+              <div className="overline">Punjab error</div>
+              <div className="font-mono-data text-lg text-emerald-400">
+                ~{(model.validation?.per_state || []).find((s) => s.state === "Punjab")?.error_pct}%
+              </div>
+              <div className="text-[10px] text-zinc-500">backtest 2024-25</div>
+            </div>
+          </div>
+          <div className="text-[11px] text-zinc-600 font-mono-data mt-3">
+            District &amp; molecule figures are estimates · modeled from official DPPQS data. Seasonal timing is a crop-calendar pattern.
+          </div>
+        </div>
+      )}
 
       {isAdmin && (
         <div className="border border-zinc-800 rounded-sm p-4" data-testid="admin-data-card">

@@ -26,6 +26,13 @@ from app.auth import (
 from app.esg import evaluate_esg
 from app.seed import seed_all, get_counts
 from app.ask import classify_intent, execute_intent
+from app.model_data import (
+    seed_model_data, get_model_counts, normalize_district, title_district,
+    DISTRICT_COORDS, GEOJSON_DISTRICT_TO_MODEL,
+)
+from app.weather import (
+    get_all_pest_risk, get_district_pest_risk, get_district_weather,
+)
 
 # ---------- Logging ----------
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -52,6 +59,7 @@ app.state.db = db
 async def on_startup():
     logger.info("AgroIntel starting — seeding database if empty...")
     await seed_all(db, force=False)
+    await seed_model_data(db, force=False)
     logger.info("Seed complete.")
 
 
@@ -614,6 +622,117 @@ async def admin_counts(_: dict = Depends(require_admin)):
 async def admin_reseed(_: dict = Depends(require_admin)):
     await seed_all(db, force=True)
     return {"status": "reseeded", "counts": await get_counts(db)}
+
+
+# ============= REAL MODEL DATA (DPPQS-based forecast) =============
+@v1.get("/model/forecast")
+async def model_forecast():
+    """Validated Punjab state forecast + accuracy proof."""
+    pf = await db.model_punjab_forecast.find_one({}, {"_id": 0})
+    val = await db.model_validation.find_one({}, {"_id": 0})
+    if not pf:
+        raise HTTPException(404, "Model forecast not loaded")
+    return {"forecast": pf, "validation": val}
+
+
+@v1.get("/model/validation")
+async def model_validation():
+    val = await db.model_validation.find_one({}, {"_id": 0})
+    if not val:
+        raise HTTPException(404, "Validation not loaded")
+    return val
+
+
+@v1.get("/model/districts")
+async def model_districts(pesticide_type: Optional[str] = None):
+    """All 21 Punjab district estimates, ranked by total (or by a pesticide type)."""
+    rows = await db.model_district_estimates.find({}, {"_id": 0}).to_list(50)
+    if pesticide_type and pesticide_type in ("insecticide", "fungicide", "herbicide"):
+        rows.sort(key=lambda r: (r.get("by_type_mt") or {}).get(pesticide_type, 0), reverse=True)
+    else:
+        rows.sort(key=lambda r: r.get("estimated_mt", 0), reverse=True)
+    return rows
+
+
+@v1.get("/model/districts/{name}")
+async def model_district_one(name: str):
+    key = normalize_district(name)
+    if not key:
+        raise HTTPException(404, "Unknown district")
+    r = await db.model_district_estimates.find_one({"district": key}, {"_id": 0})
+    if not r:
+        raise HTTPException(404, "District estimate not found")
+    return r
+
+
+@v1.get("/model/molecules/{name}")
+async def model_molecules(name: str):
+    key = normalize_district(name)
+    if not key:
+        raise HTTPException(404, "Unknown district")
+    doc = await db.model_molecule_estimates.find_one({"district": key}, {"_id": 0})
+    if not doc:
+        raise HTTPException(404, f"No molecule-level estimates for {title_district(key)} (covered: Fazilka, Bathinda, Sangrur)")
+    return doc
+
+
+@v1.get("/model/seasonal/{name}")
+async def model_seasonal(name: str):
+    key = normalize_district(name)
+    if not key:
+        raise HTTPException(404, "Unknown district")
+    doc = await db.model_seasonal_profile.find_one({"district": key}, {"_id": 0})
+    if not doc:
+        raise HTTPException(404, f"No seasonal profile for {title_district(key)} (covered: Fazilka, Bathinda, Sangrur)")
+    return doc
+
+
+@v1.get("/model/counts")
+async def model_counts(_: dict = Depends(require_admin)):
+    return await get_model_counts(db)
+
+
+# ============= LIVE WEATHER + PEST RISK (Open-Meteo) =============
+@v1.get("/live/pest-risk")
+async def live_pest_risk_all():
+    """Live computed pest risk for all 21 Punjab districts."""
+    return await get_all_pest_risk()
+
+
+@v1.get("/live/pest-risk/map")
+async def live_pest_risk_map():
+    """Map-ready: the 12 polygon districts coloured by their live max pest-risk score."""
+    out = []
+    for d_id, model_key in GEOJSON_DISTRICT_TO_MODEL.items():
+        res = await get_district_pest_risk(model_key)
+        lat, lng = DISTRICT_COORDS.get(model_key, (None, None))
+        out.append({
+            "district_id": d_id,
+            "district_name": title_district(model_key),
+            "lat": lat,
+            "lng": lng,
+            "risk_score": res.get("max_risk", 0),
+            "risk_level": res.get("max_level", "LOW"),
+            "top_pest": res["signals"][0]["pest"] if res.get("signals") else None,
+        })
+    return out
+
+
+@v1.get("/live/pest-risk/{name}")
+async def live_pest_risk_one(name: str):
+    key = normalize_district(name)
+    if not key:
+        raise HTTPException(404, "Unknown district")
+    return await get_district_pest_risk(key)
+
+
+@v1.get("/live/weather/{name}")
+async def live_weather_one(name: str):
+    key = normalize_district(name)
+    if not key:
+        raise HTTPException(404, "Unknown district")
+    w = await get_district_weather(key)
+    return {"district": key, "district_title": title_district(key), "weather": w}
 
 
 # Mount
