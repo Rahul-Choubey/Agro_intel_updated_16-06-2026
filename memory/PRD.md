@@ -59,3 +59,13 @@ Plus a "Ask AgroIntel" natural-language query feature, molecule catalog, and a d
 6. `/pest-intelligence` → BPH → Pymetrozine top pick (ESG-safe rotation).
 7. `/stock` → Imidacloprid → unique reasoning per district referencing real pest + forecast.
 8. "Ask AgroIntel" → "Top 5 molecules in Bathinda by value" → table answer.
+
+---
+
+## Re-import / Setup Log — 2026-06-15
+- Re-imported full codebase from `Agro_intel-main.zip` into `/app` (backend `app/` modules, full `frontend/src`, configs).
+- Configured `/app/backend/.env`: added `JWT_SECRET`, `EMERGENT_LLM_KEY=sk-emergent-...`, ADMIN/ANALYST credentials. Kept protected MONGO_URL/DB_NAME.
+- Installed backend deps (emergentintegrations 0.2.0 + all) and added missing frontend deps: `@phosphor-icons/react`, `maplibre-gl`, `react-map-gl`.
+- Services healthy; DB auto-seeded (districts=13, AI=35, products=50, pests=10, users=2). Login + Ask AgroIntel (Claude) verified.
+- **Testing: 100% pass** (26/26 backend pytest; all frontend flows). Only cosmetic console warnings (option<span> hydration, recharts initial size) — non-blocking.
+- Status: **App running exactly as originally built. Awaiting user go-ahead before new features.**
