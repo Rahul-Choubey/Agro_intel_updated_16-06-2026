@@ -84,3 +84,16 @@ Plus a "Ask AgroIntel" natural-language query feature, molecule catalog, and a d
 **Frontend**: Pest Intelligence page now live (21-district selector, weather readout, per-pest live cards); Dashboard "Pest Risk" map uses `/live/pest-risk/map`; Settings has a validated-forecast trust card; Ask panel chips + honesty footnote updated.
 
 **Testing**: iteration_3 = 100% (50/50 backend pytest, all UI flows). Out-of-scope/uncovered-district queries return honest "I don't have that data" with NO fabricated numbers. Only non-blocking item: Carto basemap tiles fail in preview iframe (worker postMessage) — data polygon layer renders fine; pre-existing/environmental.
+
+---
+
+## Feature: Corrected Model Re-ingest + Agronomic Reasoning — 2026-06-16
+**Re-ingested** `data/agrointel_complete.json` (replaces earlier file; model collections CLEAR+RELOAD on every startup so corrected numbers always win). Corrected district totals now served: Fazilka 614.9 MT, Bathinda 563.1, Mansa 380.4 (dominant_group=Fibre). New validation shape: major states ~8.4% median error (high confidence, incl. Punjab), small states ~18.8% (low confidence). Molecule/seasonal coverage expanded to 6 districts (Fazilka, Bathinda, Mansa, Sangrur, Muktsar, Ludhiana).
+
+**New backend endpoints**: `/model/combination`, `/model/molecule-ranking?category=general|sucking|chewing`, `/model/calibration`, `/model/other-forecasts`. `/model/forecast` returns new validation shape. Pest engine (`weather.py`) now data-driven via `build_pest_rules()` from JSON `pest_risk_rules`.
+
+**Ask AgroIntel new intents**: A `combination_targeting` (FLAGSHIP — Chlorantraniliprole+Thiamethoxam: both IRAC modes of action, why combined = complementary spectrum + resistance management, ranked districts, seasonal window, active pests; honest fallback for other combos) and B `molecule_recommendation` (general/sucking/chewing). Updated honesty labels: validated ~8% / estimated DPPQS / agronomic decision-support (IRAC+CIBRC, not sales) / crop-calendar pattern / live weather.
+
+**Frontend**: Ask chips lead with the combination question; Settings model card updated to major/small-state error tiers + agronomic honesty note.
+
+**Testing**: iteration_4 = 100% (65/65 backend pytest + all UI flows). No fabricated numbers for uncovered combos/districts. Only non-blocker: Carto basemap tiles in preview iframe (env worker constraint) — data polygon layer renders fine.
