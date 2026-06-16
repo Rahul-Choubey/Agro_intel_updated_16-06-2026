@@ -3,12 +3,12 @@ import { api } from "@/lib/api";
 import { X, PaperPlaneTilt, Sparkle, CaretDown } from "@phosphor-icons/react";
 
 const EXAMPLES = [
+  "Where should I push Chlorantraniliprole + Thiamethoxam?",
   "Which districts should I target for insecticides?",
   "What's Punjab's pesticide forecast?",
-  "Top molecules in Bathinda",
   "Pest risk in Sangrur right now?",
-  "Demand forecast for Ludhiana",
-  "Highest-demand districts?",
+  "Best molecules for sucking pests?",
+  "Top molecules in Bathinda",
   "Is Chlorpyriphos EU-safe?",
 ];
 

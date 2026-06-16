@@ -1,0 +1,1450 @@
+{
+  "calibrated_intensities": {
+    "method": "Derived from real DPPQS commodity consumption / real crop area",
+    "label": "[CALIBRATED to open DPPQS data]",
+    "intensities_mt_per_kha": {
+      "Oilseed": 0.6245,
+      "Cereal": 0.0421,
+      "Pulse": 0.1448,
+      "Cash Crop": 0.3055,
+      "Fibre": 0.3177
+    }
+  },
+  "forecast_validation": {
+    "major_states": {
+      "definition": ">=2000 MT/yr avg consumption",
+      "n_predictions": 32,
+      "median_error_pct": 8.4,
+      "mean_error_pct": 13.1
+    },
+    "small_states": {
+      "definition": "<2000 MT/yr avg consumption",
+      "n_predictions": 65,
+      "median_error_pct": 18.8,
+      "mean_error_pct": 107.1
+    },
+    "honest_note": "Forecast is reliable for MAJOR states (incl. Punjab). Small/volatile states have high error and are flagged as low-confidence."
+  },
+  "punjab_forecast": {
+    "state": "Punjab",
+    "forecast_mt": 5152.6,
+    "lower": 4864.8,
+    "upper": 5440.3,
+    "history": [
+      5193,
+      5376,
+      5130,
+      5216,
+      4976
+    ],
+    "confidence_tier": "major (high confidence)"
+  },
+  "other_state_forecasts": {
+    "Haryana": {
+      "state": "Haryana",
+      "forecast_mt": 3924.3,
+      "lower": 3901.6,
+      "upper": 3946.9,
+      "history": [
+        4050,
+        4066,
+        4066,
+        4047,
+        4066
+      ],
+      "confidence_tier": "major (high confidence)"
+    },
+    "Uttar Pradesh": {
+      "state": "Uttar Pradesh",
+      "forecast_mt": 13421.0,
+      "lower": 12610.7,
+      "upper": 14231.2,
+      "history": [
+        11557,
+        11688,
+        11824,
+        13275,
+        13733.51
+      ],
+      "confidence_tier": "major (high confidence)"
+    },
+    "Maharashtra": {
+      "state": "Maharashtra",
+      "forecast_mt": 7947.4,
+      "lower": 3317.3,
+      "upper": 12577.5,
+      "history": [
+        13243,
+        13175,
+        6814,
+        8719,
+        8268
+      ],
+      "confidence_tier": "major (high confidence)"
+    },
+    "Gujarat": {
+      "state": "Gujarat",
+      "forecast_mt": 1753.3,
+      "lower": 1520.1,
+      "upper": 1986.5,
+      "history": [
+        1573,
+        1869,
+        1747,
+        1835,
+        1811
+      ],
+      "confidence_tier": "small (low confidence)"
+    }
+  },
+  "district_estimates": {
+    "FAZILKA": {
+      "estimated_mt": 614.9,
+      "share_pct": 11.93,
+      "dominant_group": "Fibre",
+      "by_type_mt": {
+        "insecticide": 373.1,
+        "fungicide": 102.7,
+        "herbicide": 139.1
+      }
+    },
+    "BATHINDA": {
+      "estimated_mt": 563.1,
+      "share_pct": 10.93,
+      "dominant_group": "Fibre",
+      "by_type_mt": {
+        "insecticide": 329.5,
+        "fungicide": 94.4,
+        "herbicide": 139.2
+      }
+    },
+    "MANSA": {
+      "estimated_mt": 380.4,
+      "share_pct": 7.38,
+      "dominant_group": "Fibre",
+      "by_type_mt": {
+        "insecticide": 223.9,
+        "fungicide": 63.2,
+        "herbicide": 93.2
+      }
+    },
+    "SANGRUR": {
+      "estimated_mt": 336.4,
+      "share_pct": 6.53,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 128.9,
+        "fungicide": 81.2,
+        "herbicide": 126.4
+      }
+    },
+    "MUKTSAR": {
+      "estimated_mt": 318.2,
+      "share_pct": 6.18,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 155.0,
+        "fungicide": 64.1,
+        "herbicide": 99.1
+      }
+    },
+    "LUDHIANA": {
+      "estimated_mt": 293.3,
+      "share_pct": 5.69,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 110.0,
+        "fungicide": 72.3,
+        "herbicide": 111.1
+      }
+    },
+    "HOSHIARPUR": {
+      "estimated_mt": 279.9,
+      "share_pct": 5.43,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 124.4,
+        "fungicide": 61.5,
+        "herbicide": 94.0
+      }
+    },
+    "GURDASPUR": {
+      "estimated_mt": 277.3,
+      "share_pct": 5.38,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 116.0,
+        "fungicide": 64.8,
+        "herbicide": 96.5
+      }
+    },
+    "PATIALA": {
+      "estimated_mt": 263.4,
+      "share_pct": 5.11,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 96.7,
+        "fungicide": 65.2,
+        "herbicide": 101.5
+      }
+    },
+    "AMRITSAR": {
+      "estimated_mt": 244.9,
+      "share_pct": 4.75,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 96.9,
+        "fungicide": 59.1,
+        "herbicide": 88.9
+      }
+    },
+    "JALANDHAR": {
+      "estimated_mt": 228.2,
+      "share_pct": 4.43,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 90.0,
+        "fungicide": 54.5,
+        "herbicide": 83.6
+      }
+    },
+    "TARN TARAN": {
+      "estimated_mt": 205.2,
+      "share_pct": 3.98,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 74.2,
+        "fungicide": 51.0,
+        "herbicide": 80.0
+      }
+    },
+    "MOGA": {
+      "estimated_mt": 196.5,
+      "share_pct": 3.81,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 71.8,
+        "fungicide": 48.8,
+        "herbicide": 75.9
+      }
+    },
+    "FIROZEPUR": {
+      "estimated_mt": 162.1,
+      "share_pct": 3.15,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 52.6,
+        "fungicide": 40.3,
+        "herbicide": 69.2
+      }
+    },
+    "KAPURTHALA": {
+      "estimated_mt": 137.4,
+      "share_pct": 2.67,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 53.1,
+        "fungicide": 33.4,
+        "herbicide": 50.9
+      }
+    },
+    "BARNALA": {
+      "estimated_mt": 131.5,
+      "share_pct": 2.55,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 50.6,
+        "fungicide": 31.7,
+        "herbicide": 49.2
+      }
+    },
+    "FARIDKOT": {
+      "estimated_mt": 130.1,
+      "share_pct": 2.52,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 49.4,
+        "fungicide": 31.4,
+        "herbicide": 49.3
+      }
+    },
+    "FATEHGARH SAHIB": {
+      "estimated_mt": 122.5,
+      "share_pct": 2.38,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 49.3,
+        "fungicide": 29.9,
+        "herbicide": 43.3
+      }
+    },
+    "SHAHID BHAGAT SINGH NAGAR": {
+      "estimated_mt": 109.5,
+      "share_pct": 2.13,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 45.0,
+        "fungicide": 25.4,
+        "herbicide": 39.0
+      }
+    },
+    "RUPNAGAR": {
+      "estimated_mt": 89.6,
+      "share_pct": 1.74,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 35.7,
+        "fungicide": 20.3,
+        "herbicide": 33.6
+      }
+    },
+    "PATHANKOT": {
+      "estimated_mt": 68.0,
+      "share_pct": 1.32,
+      "dominant_group": "Cereal",
+      "by_type_mt": {
+        "insecticide": 29.4,
+        "fungicide": 15.4,
+        "herbicide": 23.2
+      }
+    }
+  },
+  "molecule_estimates": {
+    "FAZILKA": [
+      {
+        "molecule": "Chlorpyriphos",
+        "type": "insecticide",
+        "estimated_mt": 59.68,
+        "national_share_pct": 16.0
+      },
+      {
+        "molecule": "Sulphur",
+        "type": "fungicide",
+        "estimated_mt": 51.98,
+        "national_share_pct": 50.6
+      },
+      {
+        "molecule": "Malathion",
+        "type": "insecticide",
+        "estimated_mt": 33.93,
+        "national_share_pct": 9.1
+      },
+      {
+        "molecule": "2,4-D Amine Salt",
+        "type": "herbicide",
+        "estimated_mt": 26.77,
+        "national_share_pct": 19.2
+      },
+      {
+        "molecule": "Fipronil",
+        "type": "insecticide",
+        "estimated_mt": 25.16,
+        "national_share_pct": 6.7
+      },
+      {
+        "molecule": "Fenvalerate",
+        "type": "insecticide",
+        "estimated_mt": 22.66,
+        "national_share_pct": 6.1
+      },
+      {
+        "molecule": "Quinalphos",
+        "type": "insecticide",
+        "estimated_mt": 20.72,
+        "national_share_pct": 5.6
+      },
+      {
+        "molecule": "Profenophos",
+        "type": "insecticide",
+        "estimated_mt": 18.04,
+        "national_share_pct": 4.8
+      },
+      {
+        "molecule": "Pretilachlor",
+        "type": "herbicide",
+        "estimated_mt": 18.02,
+        "national_share_pct": 13.0
+      },
+      {
+        "molecule": "Pyrazosulfuron Ethyl + Pretilachlor",
+        "type": "herbicide",
+        "estimated_mt": 16.61,
+        "national_share_pct": 11.9
+      },
+      {
+        "molecule": "Glyphosate",
+        "type": "herbicide",
+        "estimated_mt": 15.3,
+        "national_share_pct": 11.0
+      },
+      {
+        "molecule": "Butachlor",
+        "type": "herbicide",
+        "estimated_mt": 11.64,
+        "national_share_pct": 8.4
+      },
+      {
+        "molecule": "Mancozeb",
+        "type": "fungicide",
+        "estimated_mt": 11.27,
+        "national_share_pct": 11.0
+      },
+      {
+        "molecule": "Carbendazim",
+        "type": "fungicide",
+        "estimated_mt": 9.12,
+        "national_share_pct": 8.9
+      },
+      {
+        "molecule": "Atrazine",
+        "type": "herbicide",
+        "estimated_mt": 8.76,
+        "national_share_pct": 6.3
+      },
+      {
+        "molecule": "Mancozeb+Carbendazim",
+        "type": "fungicide",
+        "estimated_mt": 4.28,
+        "national_share_pct": 4.2
+      },
+      {
+        "molecule": "Copper Oxychloride",
+        "type": "fungicide",
+        "estimated_mt": 3.57,
+        "national_share_pct": 3.5
+      },
+      {
+        "molecule": "Thiophanate-Methyl",
+        "type": "fungicide",
+        "estimated_mt": 2.57,
+        "national_share_pct": 2.5
+      }
+    ],
+    "BATHINDA": [
+      {
+        "molecule": "Chlorpyriphos",
+        "type": "insecticide",
+        "estimated_mt": 52.7,
+        "national_share_pct": 16.0
+      },
+      {
+        "molecule": "Sulphur",
+        "type": "fungicide",
+        "estimated_mt": 47.78,
+        "national_share_pct": 50.6
+      },
+      {
+        "molecule": "Malathion",
+        "type": "insecticide",
+        "estimated_mt": 29.97,
+        "national_share_pct": 9.1
+      },
+      {
+        "molecule": "2,4-D Amine Salt",
+        "type": "herbicide",
+        "estimated_mt": 26.79,
+        "national_share_pct": 19.2
+      },
+      {
+        "molecule": "Fipronil",
+        "type": "insecticide",
+        "estimated_mt": 22.22,
+        "national_share_pct": 6.7
+      },
+      {
+        "molecule": "Fenvalerate",
+        "type": "insecticide",
+        "estimated_mt": 20.01,
+        "national_share_pct": 6.1
+      },
+      {
+        "molecule": "Quinalphos",
+        "type": "insecticide",
+        "estimated_mt": 18.3,
+        "national_share_pct": 5.6
+      },
+      {
+        "molecule": "Pretilachlor",
+        "type": "herbicide",
+        "estimated_mt": 18.03,
+        "national_share_pct": 13.0
+      },
+      {
+        "molecule": "Pyrazosulfuron Ethyl + Pretilachlor",
+        "type": "herbicide",
+        "estimated_mt": 16.62,
+        "national_share_pct": 11.9
+      },
+      {
+        "molecule": "Profenophos",
+        "type": "insecticide",
+        "estimated_mt": 15.93,
+        "national_share_pct": 4.8
+      },
+      {
+        "molecule": "Glyphosate",
+        "type": "herbicide",
+        "estimated_mt": 15.31,
+        "national_share_pct": 11.0
+      },
+      {
+        "molecule": "Butachlor",
+        "type": "herbicide",
+        "estimated_mt": 11.65,
+        "national_share_pct": 8.4
+      },
+      {
+        "molecule": "Mancozeb",
+        "type": "fungicide",
+        "estimated_mt": 10.36,
+        "national_share_pct": 11.0
+      },
+      {
+        "molecule": "Atrazine",
+        "type": "herbicide",
+        "estimated_mt": 8.76,
+        "national_share_pct": 6.3
+      },
+      {
+        "molecule": "Carbendazim",
+        "type": "fungicide",
+        "estimated_mt": 8.39,
+        "national_share_pct": 8.9
+      },
+      {
+        "molecule": "Mancozeb+Carbendazim",
+        "type": "fungicide",
+        "estimated_mt": 3.94,
+        "national_share_pct": 4.2
+      },
+      {
+        "molecule": "Copper Oxychloride",
+        "type": "fungicide",
+        "estimated_mt": 3.28,
+        "national_share_pct": 3.5
+      },
+      {
+        "molecule": "Thiophanate-Methyl",
+        "type": "fungicide",
+        "estimated_mt": 2.36,
+        "national_share_pct": 2.5
+      }
+    ],
+    "MANSA": [
+      {
+        "molecule": "Chlorpyriphos",
+        "type": "insecticide",
+        "estimated_mt": 35.81,
+        "national_share_pct": 16.0
+      },
+      {
+        "molecule": "Sulphur",
+        "type": "fungicide",
+        "estimated_mt": 31.99,
+        "national_share_pct": 50.6
+      },
+      {
+        "molecule": "Malathion",
+        "type": "insecticide",
+        "estimated_mt": 20.36,
+        "national_share_pct": 9.1
+      },
+      {
+        "molecule": "2,4-D Amine Salt",
+        "type": "herbicide",
+        "estimated_mt": 17.94,
+        "national_share_pct": 19.2
+      },
+      {
+        "molecule": "Fipronil",
+        "type": "insecticide",
+        "estimated_mt": 15.1,
+        "national_share_pct": 6.7
+      },
+      {
+        "molecule": "Fenvalerate",
+        "type": "insecticide",
+        "estimated_mt": 13.6,
+        "national_share_pct": 6.1
+      },
+      {
+        "molecule": "Quinalphos",
+        "type": "insecticide",
+        "estimated_mt": 12.44,
+        "national_share_pct": 5.6
+      },
+      {
+        "molecule": "Pretilachlor",
+        "type": "herbicide",
+        "estimated_mt": 12.07,
+        "national_share_pct": 13.0
+      },
+      {
+        "molecule": "Pyrazosulfuron Ethyl + Pretilachlor",
+        "type": "herbicide",
+        "estimated_mt": 11.13,
+        "national_share_pct": 11.9
+      },
+      {
+        "molecule": "Profenophos",
+        "type": "insecticide",
+        "estimated_mt": 10.83,
+        "national_share_pct": 4.8
+      },
+      {
+        "molecule": "Glyphosate",
+        "type": "herbicide",
+        "estimated_mt": 10.25,
+        "national_share_pct": 11.0
+      },
+      {
+        "molecule": "Butachlor",
+        "type": "herbicide",
+        "estimated_mt": 7.8,
+        "national_share_pct": 8.4
+      },
+      {
+        "molecule": "Mancozeb",
+        "type": "fungicide",
+        "estimated_mt": 6.94,
+        "national_share_pct": 11.0
+      },
+      {
+        "molecule": "Atrazine",
+        "type": "herbicide",
+        "estimated_mt": 5.87,
+        "national_share_pct": 6.3
+      },
+      {
+        "molecule": "Carbendazim",
+        "type": "fungicide",
+        "estimated_mt": 5.61,
+        "national_share_pct": 8.9
+      },
+      {
+        "molecule": "Mancozeb+Carbendazim",
+        "type": "fungicide",
+        "estimated_mt": 2.64,
+        "national_share_pct": 4.2
+      },
+      {
+        "molecule": "Copper Oxychloride",
+        "type": "fungicide",
+        "estimated_mt": 2.2,
+        "national_share_pct": 3.5
+      },
+      {
+        "molecule": "Thiophanate-Methyl",
+        "type": "fungicide",
+        "estimated_mt": 1.58,
+        "national_share_pct": 2.5
+      }
+    ],
+    "SANGRUR": [
+      {
+        "molecule": "Sulphur",
+        "type": "fungicide",
+        "estimated_mt": 41.1,
+        "national_share_pct": 50.6
+      },
+      {
+        "molecule": "2,4-D Amine Salt",
+        "type": "herbicide",
+        "estimated_mt": 24.33,
+        "national_share_pct": 19.2
+      },
+      {
+        "molecule": "Chlorpyriphos",
+        "type": "insecticide",
+        "estimated_mt": 20.62,
+        "national_share_pct": 16.0
+      },
+      {
+        "molecule": "Pretilachlor",
+        "type": "herbicide",
+        "estimated_mt": 16.37,
+        "national_share_pct": 13.0
+      },
+      {
+        "molecule": "Pyrazosulfuron Ethyl + Pretilachlor",
+        "type": "herbicide",
+        "estimated_mt": 15.09,
+        "national_share_pct": 11.9
+      },
+      {
+        "molecule": "Glyphosate",
+        "type": "herbicide",
+        "estimated_mt": 13.9,
+        "national_share_pct": 11.0
+      },
+      {
+        "molecule": "Malathion",
+        "type": "insecticide",
+        "estimated_mt": 11.72,
+        "national_share_pct": 9.1
+      },
+      {
+        "molecule": "Butachlor",
+        "type": "herbicide",
+        "estimated_mt": 10.58,
+        "national_share_pct": 8.4
+      },
+      {
+        "molecule": "Mancozeb",
+        "type": "fungicide",
+        "estimated_mt": 8.91,
+        "national_share_pct": 11.0
+      },
+      {
+        "molecule": "Fipronil",
+        "type": "insecticide",
+        "estimated_mt": 8.69,
+        "national_share_pct": 6.7
+      },
+      {
+        "molecule": "Atrazine",
+        "type": "herbicide",
+        "estimated_mt": 7.96,
+        "national_share_pct": 6.3
+      },
+      {
+        "molecule": "Fenvalerate",
+        "type": "insecticide",
+        "estimated_mt": 7.83,
+        "national_share_pct": 6.1
+      },
+      {
+        "molecule": "Carbendazim",
+        "type": "fungicide",
+        "estimated_mt": 7.21,
+        "national_share_pct": 8.9
+      },
+      {
+        "molecule": "Quinalphos",
+        "type": "insecticide",
+        "estimated_mt": 7.16,
+        "national_share_pct": 5.6
+      },
+      {
+        "molecule": "Profenophos",
+        "type": "insecticide",
+        "estimated_mt": 6.23,
+        "national_share_pct": 4.8
+      },
+      {
+        "molecule": "Mancozeb+Carbendazim",
+        "type": "fungicide",
+        "estimated_mt": 3.39,
+        "national_share_pct": 4.2
+      },
+      {
+        "molecule": "Copper Oxychloride",
+        "type": "fungicide",
+        "estimated_mt": 2.82,
+        "national_share_pct": 3.5
+      },
+      {
+        "molecule": "Thiophanate-Methyl",
+        "type": "fungicide",
+        "estimated_mt": 2.03,
+        "national_share_pct": 2.5
+      }
+    ],
+    "MUKTSAR": [
+      {
+        "molecule": "Sulphur",
+        "type": "fungicide",
+        "estimated_mt": 32.44,
+        "national_share_pct": 50.6
+      },
+      {
+        "molecule": "Chlorpyriphos",
+        "type": "insecticide",
+        "estimated_mt": 24.79,
+        "national_share_pct": 16.0
+      },
+      {
+        "molecule": "2,4-D Amine Salt",
+        "type": "herbicide",
+        "estimated_mt": 19.07,
+        "national_share_pct": 19.2
+      },
+      {
+        "molecule": "Malathion",
+        "type": "insecticide",
+        "estimated_mt": 14.1,
+        "national_share_pct": 9.1
+      },
+      {
+        "molecule": "Pretilachlor",
+        "type": "herbicide",
+        "estimated_mt": 12.84,
+        "national_share_pct": 13.0
+      },
+      {
+        "molecule": "Pyrazosulfuron Ethyl + Pretilachlor",
+        "type": "herbicide",
+        "estimated_mt": 11.83,
+        "national_share_pct": 11.9
+      },
+      {
+        "molecule": "Glyphosate",
+        "type": "herbicide",
+        "estimated_mt": 10.9,
+        "national_share_pct": 11.0
+      },
+      {
+        "molecule": "Fipronil",
+        "type": "insecticide",
+        "estimated_mt": 10.45,
+        "national_share_pct": 6.7
+      },
+      {
+        "molecule": "Fenvalerate",
+        "type": "insecticide",
+        "estimated_mt": 9.41,
+        "national_share_pct": 6.1
+      },
+      {
+        "molecule": "Quinalphos",
+        "type": "insecticide",
+        "estimated_mt": 8.61,
+        "national_share_pct": 5.6
+      },
+      {
+        "molecule": "Butachlor",
+        "type": "herbicide",
+        "estimated_mt": 8.29,
+        "national_share_pct": 8.4
+      },
+      {
+        "molecule": "Profenophos",
+        "type": "insecticide",
+        "estimated_mt": 7.49,
+        "national_share_pct": 4.8
+      },
+      {
+        "molecule": "Mancozeb",
+        "type": "fungicide",
+        "estimated_mt": 7.04,
+        "national_share_pct": 11.0
+      },
+      {
+        "molecule": "Atrazine",
+        "type": "herbicide",
+        "estimated_mt": 6.24,
+        "national_share_pct": 6.3
+      },
+      {
+        "molecule": "Carbendazim",
+        "type": "fungicide",
+        "estimated_mt": 5.69,
+        "national_share_pct": 8.9
+      },
+      {
+        "molecule": "Mancozeb+Carbendazim",
+        "type": "fungicide",
+        "estimated_mt": 2.67,
+        "national_share_pct": 4.2
+      },
+      {
+        "molecule": "Copper Oxychloride",
+        "type": "fungicide",
+        "estimated_mt": 2.23,
+        "national_share_pct": 3.5
+      },
+      {
+        "molecule": "Thiophanate-Methyl",
+        "type": "fungicide",
+        "estimated_mt": 1.61,
+        "national_share_pct": 2.5
+      }
+    ],
+    "LUDHIANA": [
+      {
+        "molecule": "Sulphur",
+        "type": "fungicide",
+        "estimated_mt": 36.59,
+        "national_share_pct": 50.6
+      },
+      {
+        "molecule": "2,4-D Amine Salt",
+        "type": "herbicide",
+        "estimated_mt": 21.38,
+        "national_share_pct": 19.2
+      },
+      {
+        "molecule": "Chlorpyriphos",
+        "type": "insecticide",
+        "estimated_mt": 17.59,
+        "national_share_pct": 16.0
+      },
+      {
+        "molecule": "Pretilachlor",
+        "type": "herbicide",
+        "estimated_mt": 14.39,
+        "national_share_pct": 13.0
+      },
+      {
+        "molecule": "Pyrazosulfuron Ethyl + Pretilachlor",
+        "type": "herbicide",
+        "estimated_mt": 13.27,
+        "national_share_pct": 11.9
+      },
+      {
+        "molecule": "Glyphosate",
+        "type": "herbicide",
+        "estimated_mt": 12.22,
+        "national_share_pct": 11.0
+      },
+      {
+        "molecule": "Malathion",
+        "type": "insecticide",
+        "estimated_mt": 10.0,
+        "national_share_pct": 9.1
+      },
+      {
+        "molecule": "Butachlor",
+        "type": "herbicide",
+        "estimated_mt": 9.3,
+        "national_share_pct": 8.4
+      },
+      {
+        "molecule": "Mancozeb",
+        "type": "fungicide",
+        "estimated_mt": 7.94,
+        "national_share_pct": 11.0
+      },
+      {
+        "molecule": "Fipronil",
+        "type": "insecticide",
+        "estimated_mt": 7.42,
+        "national_share_pct": 6.7
+      },
+      {
+        "molecule": "Atrazine",
+        "type": "herbicide",
+        "estimated_mt": 6.99,
+        "national_share_pct": 6.3
+      },
+      {
+        "molecule": "Fenvalerate",
+        "type": "insecticide",
+        "estimated_mt": 6.68,
+        "national_share_pct": 6.1
+      },
+      {
+        "molecule": "Carbendazim",
+        "type": "fungicide",
+        "estimated_mt": 6.42,
+        "national_share_pct": 8.9
+      },
+      {
+        "molecule": "Quinalphos",
+        "type": "insecticide",
+        "estimated_mt": 6.11,
+        "national_share_pct": 5.6
+      },
+      {
+        "molecule": "Profenophos",
+        "type": "insecticide",
+        "estimated_mt": 5.32,
+        "national_share_pct": 4.8
+      },
+      {
+        "molecule": "Mancozeb+Carbendazim",
+        "type": "fungicide",
+        "estimated_mt": 3.01,
+        "national_share_pct": 4.2
+      },
+      {
+        "molecule": "Copper Oxychloride",
+        "type": "fungicide",
+        "estimated_mt": 2.51,
+        "national_share_pct": 3.5
+      },
+      {
+        "molecule": "Thiophanate-Methyl",
+        "type": "fungicide",
+        "estimated_mt": 1.81,
+        "national_share_pct": 2.5
+      }
+    ]
+  },
+  "seasonal_profile": {
+    "FAZILKA": {
+      "1": 6.1,
+      "2": 6.1,
+      "3": 0.0,
+      "4": 0.1,
+      "5": 0.1,
+      "6": 7.7,
+      "7": 18.5,
+      "8": 18.5,
+      "9": 18.5,
+      "10": 18.5,
+      "11": 0.0,
+      "12": 6.1
+    },
+    "BATHINDA": {
+      "1": 7.5,
+      "2": 7.5,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 7.3,
+      "7": 17.5,
+      "8": 17.5,
+      "9": 17.5,
+      "10": 17.5,
+      "11": 0.0,
+      "12": 7.5
+    },
+    "MANSA": {
+      "1": 7.5,
+      "2": 7.5,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 7.4,
+      "7": 17.6,
+      "8": 17.6,
+      "9": 17.6,
+      "10": 17.5,
+      "11": 0.0,
+      "12": 7.5
+    },
+    "SANGRUR": {
+      "1": 9.1,
+      "2": 9.1,
+      "3": 0.0,
+      "4": 0.1,
+      "5": 0.1,
+      "6": 0.4,
+      "7": 18.1,
+      "8": 18.0,
+      "9": 18.0,
+      "10": 18.0,
+      "11": 0.0,
+      "12": 9.1
+    },
+    "MUKTSAR": {
+      "1": 8.4,
+      "2": 8.4,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 3.3,
+      "7": 17.9,
+      "8": 17.9,
+      "9": 17.9,
+      "10": 17.9,
+      "11": 0.0,
+      "12": 8.4
+    },
+    "LUDHIANA": {
+      "1": 8.9,
+      "2": 8.9,
+      "3": 0.0,
+      "4": 0.1,
+      "5": 0.1,
+      "6": 0.1,
+      "7": 18.3,
+      "8": 18.2,
+      "9": 18.2,
+      "10": 18.1,
+      "11": 0.0,
+      "12": 8.9
+    }
+  },
+  "agronomic_reasoning": {
+    "combination_example": {
+      "question": "Where to push Chlorantraniliprole + Thiamethoxam?",
+      "combination_analysis": {
+        "combination": "Chlorantraniliprole + Thiamethoxam",
+        "molecule_a": {
+          "name": "Chlorantraniliprole",
+          "class": "Diamide (anthranilic)",
+          "irac": "28",
+          "controls": "chewing/boring (Lepidoptera)"
+        },
+        "molecule_b": {
+          "name": "Thiamethoxam",
+          "class": "Neonicotinoid",
+          "irac": "4A",
+          "controls": "sucking (Hemiptera)"
+        },
+        "combined_pest_spectrum": [
+          "Aphids",
+          "Brown Plant Hopper",
+          "Cotton Bollworm",
+          "Fall Armyworm",
+          "Fruit Borer",
+          "Green Leaf Hopper",
+          "Jassids",
+          "Leaf Folder",
+          "Pink Bollworm",
+          "Thrips",
+          "Whitefly",
+          "Yellow Stem Borer"
+        ],
+        "complementary": true,
+        "resistance_benefit": true,
+        "shared_registered_crops": [
+          "Cotton(lint)",
+          "Rice"
+        ],
+        "agronomic_rationale": [
+          "Complementary spectrum: Chlorantraniliprole controls chewing/boring (Lepidoptera) pests while Thiamethoxam controls sucking (Hemiptera) pests \u2014 together they cover the full pest complex in one application.",
+          "Resistance management: different modes of action (IRAC 28 vs 4A) delay resistance build-up."
+        ]
+      },
+      "target_crops": [
+        "Cotton(lint)",
+        "Rice"
+      ],
+      "target_pests": [
+        "Aphids",
+        "Brown Plant Hopper",
+        "Cotton Bollworm",
+        "Fall Armyworm",
+        "Fruit Borer",
+        "Green Leaf Hopper",
+        "Jassids",
+        "Leaf Folder",
+        "Pink Bollworm",
+        "Thrips",
+        "Whitefly",
+        "Yellow Stem Borer"
+      ],
+      "recommended_districts": [
+        {
+          "district": "SANGRUR",
+          "target_crop_area_ha": 292300,
+          "relative_priority_pct": 8.7,
+          "estimated_total_demand_mt": 336.4,
+          "main_target_crop": "Rice"
+        },
+        {
+          "district": "FAZILKA",
+          "target_crop_area_ha": 274500,
+          "relative_priority_pct": 8.2,
+          "estimated_total_demand_mt": 614.9,
+          "main_target_crop": "Rice"
+        },
+        {
+          "district": "LUDHIANA",
+          "target_crop_area_ha": 259000,
+          "relative_priority_pct": 7.7,
+          "estimated_total_demand_mt": 293.3,
+          "main_target_crop": "Rice"
+        },
+        {
+          "district": "BATHINDA",
+          "target_crop_area_ha": 257000,
+          "relative_priority_pct": 7.6,
+          "estimated_total_demand_mt": 563.1,
+          "main_target_crop": "Rice"
+        },
+        {
+          "district": "PATIALA",
+          "target_crop_area_ha": 235100,
+          "relative_priority_pct": 7.0,
+          "estimated_total_demand_mt": 263.4,
+          "main_target_crop": "Rice"
+        },
+        {
+          "district": "MUKTSAR",
+          "target_crop_area_ha": 216000,
+          "relative_priority_pct": 6.4,
+          "estimated_total_demand_mt": 318.2,
+          "main_target_crop": "Rice"
+        }
+      ],
+      "seasonal_window": {
+        "peak_months": [
+          "Jan",
+          "Feb",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "note": "Crop-calendar pest window (typical pattern, not a monthly forecast)"
+      },
+      "currently_active_pests": [
+        "Brown Plant Hopper",
+        "Cotton Bollworm",
+        "Fall Armyworm",
+        "Leaf Folder",
+        "Pink Bollworm",
+        "Whitefly",
+        "Yellow Stem Borer"
+      ],
+      "honesty_labels": {
+        "district_crop_concentration": "[CALIBRATED] from real crop + DPPQS data",
+        "pest_molecule_fit": "[ENCODED] agronomic science (IRAC/label claims)",
+        "timing": "[ENCODED] crop calendar \u2014 not a monthly demand forecast"
+      }
+    },
+    "general_molecules": [
+      {
+        "molecule": "Thiamethoxam",
+        "class": "Neonicotinoid",
+        "controls": "sucking (Hemiptera)",
+        "addressable_crop_area_ha": 6859800,
+        "key_pests": [
+          "Whitefly",
+          "Brown Plant Hopper",
+          "Aphids"
+        ]
+      },
+      {
+        "molecule": "Imidacloprid",
+        "class": "Neonicotinoid",
+        "controls": "sucking (Hemiptera)",
+        "addressable_crop_area_ha": 6859800,
+        "key_pests": [
+          "Aphids",
+          "Whitefly",
+          "Brown Plant Hopper"
+        ]
+      },
+      {
+        "molecule": "Chlorantraniliprole",
+        "class": "Diamide (anthranilic)",
+        "controls": "chewing/boring (Lepidoptera)",
+        "addressable_crop_area_ha": 3557600,
+        "key_pests": [
+          "Yellow Stem Borer",
+          "Pink Bollworm",
+          "Fall Armyworm"
+        ]
+      },
+      {
+        "molecule": "Emamectin benzoate",
+        "class": "Avermectin",
+        "controls": "chewing (Lepidoptera)",
+        "addressable_crop_area_ha": 3467800,
+        "key_pests": [
+          "Pink Bollworm",
+          "Fall Armyworm",
+          "Fruit Borer"
+        ]
+      },
+      {
+        "molecule": "Fipronil",
+        "class": "Phenylpyrazole",
+        "controls": "mixed",
+        "addressable_crop_area_ha": 3450800,
+        "key_pests": [
+          "Yellow Stem Borer",
+          "Brown Plant Hopper",
+          "Termites"
+        ]
+      },
+      {
+        "molecule": "Pymetrozine",
+        "class": "Pyridine azomethine",
+        "controls": "sucking (Hemiptera)",
+        "addressable_crop_area_ha": 3361000,
+        "key_pests": [
+          "Brown Plant Hopper",
+          "Whitefly",
+          "Aphids"
+        ]
+      },
+      {
+        "molecule": "Buprofezin",
+        "class": "Thiadiazine (IGR)",
+        "controls": "sucking (Hemiptera)",
+        "addressable_crop_area_ha": 3361000,
+        "key_pests": [
+          "Brown Plant Hopper",
+          "Whitefly",
+          "Mealybugs"
+        ]
+      },
+      {
+        "molecule": "Diafenthiuron",
+        "class": "Thiourea",
+        "controls": "sucking (Hemiptera)",
+        "addressable_crop_area_ha": 248000,
+        "key_pests": [
+          "Whitefly",
+          "Mites",
+          "Jassids"
+        ]
+      }
+    ],
+    "sucking_pest_molecules": [
+      {
+        "molecule": "Thiamethoxam",
+        "class": "Neonicotinoid",
+        "controls": "sucking (Hemiptera)",
+        "addressable_crop_area_ha": 6859800,
+        "key_pests": [
+          "Whitefly",
+          "Brown Plant Hopper",
+          "Aphids"
+        ]
+      },
+      {
+        "molecule": "Imidacloprid",
+        "class": "Neonicotinoid",
+        "controls": "sucking (Hemiptera)",
+        "addressable_crop_area_ha": 6859800,
+        "key_pests": [
+          "Aphids",
+          "Whitefly",
+          "Brown Plant Hopper"
+        ]
+      },
+      {
+        "molecule": "Pymetrozine",
+        "class": "Pyridine azomethine",
+        "controls": "sucking (Hemiptera)",
+        "addressable_crop_area_ha": 3361000,
+        "key_pests": [
+          "Brown Plant Hopper",
+          "Whitefly",
+          "Aphids"
+        ]
+      },
+      {
+        "molecule": "Buprofezin",
+        "class": "Thiadiazine (IGR)",
+        "controls": "sucking (Hemiptera)",
+        "addressable_crop_area_ha": 3361000,
+        "key_pests": [
+          "Brown Plant Hopper",
+          "Whitefly",
+          "Mealybugs"
+        ]
+      }
+    ],
+    "chewing_pest_molecules": [
+      {
+        "molecule": "Emamectin benzoate",
+        "class": "Avermectin",
+        "controls": "chewing (Lepidoptera)",
+        "addressable_crop_area_ha": 3467800,
+        "key_pests": [
+          "Pink Bollworm",
+          "Fall Armyworm",
+          "Fruit Borer"
+        ]
+      }
+    ]
+  },
+  "pest_risk_rules": {
+    "note": "Computed live in backend from Open-Meteo weather. Rules below.",
+    "pests": {
+      "Brown Plant Hopper": {
+        "crops": [
+          "Rice",
+          "Basmati Rice"
+        ],
+        "molecules": [
+          "Pymetrozine",
+          "Dinotefuran",
+          "Buprofezin",
+          "Imidacloprid"
+        ],
+        "temp_range": [
+          25,
+          33
+        ],
+        "months": [
+          8,
+          9,
+          10
+        ]
+      },
+      "Whitefly": {
+        "crops": [
+          "Cotton(lint)",
+          "Tomato"
+        ],
+        "molecules": [
+          "Diafenthiuron",
+          "Pymetrozine",
+          "Flonicamid",
+          "Spiromesifen"
+        ],
+        "temp_range": [
+          27,
+          38
+        ],
+        "months": [
+          7,
+          8,
+          9
+        ]
+      },
+      "Pink Bollworm": {
+        "crops": [
+          "Cotton(lint)"
+        ],
+        "molecules": [
+          "Chlorantraniliprole",
+          "Emamectin benzoate",
+          "Spinosad"
+        ],
+        "temp_range": [
+          25,
+          35
+        ],
+        "months": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "Yellow Stem Borer": {
+        "crops": [
+          "Rice",
+          "Basmati Rice"
+        ],
+        "molecules": [
+          "Chlorantraniliprole",
+          "Cartap Hydrochloride",
+          "Fipronil"
+        ],
+        "temp_range": [
+          26,
+          32
+        ],
+        "months": [
+          7,
+          8,
+          9
+        ]
+      },
+      "Aphids": {
+        "crops": [
+          "Rapeseed &Mustard",
+          "Wheat",
+          "Potato"
+        ],
+        "molecules": [
+          "Imidacloprid",
+          "Thiamethoxam",
+          "Acetamiprid"
+        ],
+        "temp_range": [
+          15,
+          25
+        ],
+        "months": [
+          12,
+          1,
+          2
+        ]
+      }
+    }
+  }
+}

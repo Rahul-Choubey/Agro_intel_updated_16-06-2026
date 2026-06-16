@@ -12,7 +12,7 @@ from datetime import datetime
 
 import httpx
 
-from .model_data import DISTRICT_COORDS, title_district, normalize_district
+from .model_data import DISTRICT_COORDS, title_district, normalize_district, build_pest_rules
 
 logger = logging.getLogger("agrointel.weather")
 
@@ -23,55 +23,9 @@ CACHE_TTL_SECONDS = 6 * 60 * 60  # 6 hours
 _cache: dict = {}
 _lock = asyncio.Lock()
 
-# ---- Pest rules (disease-triangle) ----
-# temp_ideal: (lo, hi) °C ; humidity rule ; months: peak months ; moisture_loving nudge
-PESTS = [
-    {
-        "pest": "Brown Plant Hopper",
-        "crops": ["Rice", "Basmati Rice"],
-        "temp_ideal": (25, 33),
-        "humidity": {"type": "min", "value": 80},
-        "months": [8, 9, 10],
-        "moisture_loving": True,
-        "molecules": ["Pymetrozine", "Dinotefuran", "Buprofezin", "Imidacloprid"],
-    },
-    {
-        "pest": "Whitefly",
-        "crops": ["Cotton", "Tomato"],
-        "temp_ideal": (27, 38),
-        "humidity": {"type": "range", "value": (50, 75)},
-        "months": [7, 8, 9],
-        "moisture_loving": False,
-        "molecules": ["Diafenthiuron", "Pymetrozine", "Flonicamid", "Spiromesifen"],
-    },
-    {
-        "pest": "Pink Bollworm",
-        "crops": ["Cotton"],
-        "temp_ideal": (25, 35),
-        "humidity": {"type": "min", "value": 60},
-        "months": [8, 9, 10, 11],
-        "moisture_loving": False,
-        "molecules": ["Chlorantraniliprole", "Emamectin benzoate", "Spinosad"],
-    },
-    {
-        "pest": "Yellow Stem Borer",
-        "crops": ["Rice", "Basmati Rice"],
-        "temp_ideal": (26, 32),
-        "humidity": {"type": "min", "value": 75},
-        "months": [7, 8, 9],
-        "moisture_loving": True,
-        "molecules": ["Chlorantraniliprole", "Cartap Hydrochloride", "Fipronil"],
-    },
-    {
-        "pest": "Aphids",
-        "crops": ["Mustard", "Wheat"],
-        "temp_ideal": (15, 25),
-        "humidity": {"type": "min", "value": 60},
-        "months": [12, 1, 2],
-        "moisture_loving": False,
-        "molecules": ["Imidacloprid", "Thiamethoxam", "Acetamiprid"],
-    },
-]
+# ---- Pest rules (disease-triangle) — built from the model JSON (temp/months/molecules/crops)
+# merged with humidity + soil-moisture dimensions. ----
+PESTS = build_pest_rules()
 
 
 def _level(score: float) -> str:

@@ -1,0 +1,37 @@
+{
+  "summary": "Iteration 4 — Validated the REINGESTED agrointel_complete.json data + new combination/agronomic/calibration/other-forecasts endpoints + new Ask intents (combination_targeting, molecule_recommendation) + updated honesty labels. 65/65 pytest cases pass (39 new model+live+ask suite, 26 regression). UI verified end-to-end: Settings card (5,152.6 MT, ~8.4% major-state, ~18.8% small-state, agronomic honesty note), Pest Intelligence (21-district selector, live weather + per-pest cards, Open-Meteo source), Dashboard (choropleth renders, KPIs OK), Ask AgroIntel panel (new chips incl. flagship Chlorantraniliprole+Thiamethoxam, full agronomic answer with both modes of action, complementary+resistance rationale, ranked districts Sangrur/Fazilka/Ludhiana/Bathinda, seasonal window, currently active pests, 'not historical sales' label, honesty footnote). Regression pages /molecules /esg /stock load without errors. No fabricated numbers for uncovered combos (Glyphosate+Mancozeb) or uncovered districts (Patiala/Delhi).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Dashboard map basemap", "issues": ["Carto basemap tiles still fail in the preview iframe (WebGL/postMessage worker constraint). Choropleth data layer renders correctly — backdrop only. Pre-existing environment limitation, not an app bug."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_model_and_live.py",
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/iter4_model_live.xml",
+    "/app/test_reports/pytest/iter4_regression.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py keeps growing — consider splitting into routers per resource (auth/molecules/model/live/ask/admin); current size ~800+ lines.",
+    "/api/v1/live/pest-risk/map still iterates districts serially (12 sequential Open-Meteo calls) — first cold call is slow; consider asyncio.gather to parallelise.",
+    "/api/v1/model/molecules/{district} and /model/seasonal/{district} both 404 for uncovered districts with consistent honest detail messages mentioning the 6 covered districts — good. Make sure ALL 6 (Fazilka, Bathinda, Mansa, Sangrur, Muktsar, Ludhiana) are listed in the detail string (currently confirmed via /model/molecules/Patiala test).",
+    "Settings page exposes major-state + small-state error correctly; consider also surfacing the 'major (high confidence)' confidence_tier tag from /model/forecast for full transparency."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_model_and_live.py (REWRITTEN for new shapes: dominant_group, major_states/small_states, new endpoints /model/combination, /model/molecule-ranking, /model/calibration, /model/other-forecasts, and new Ask intents combination_targeting + molecule_recommendation; covered 6 districts parametrised)"
+  ],
+  "success_rate": {"backend": "100% (65/65)", "frontend": "100%"},
+  "test_credentials": "Admin: admin@agrointel.in / Admin@123 ; Analyst: analyst@agrointel.in / Analyst@123 (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "No new seed data created. Backend startup CLEARS+RELOADS /app/backend/data/agrointel_complete.json into model_validation/model_punjab_forecast/model_other_forecasts/model_calibrated/model_district_estimates(21, dominant_group)/model_molecule_estimates(6)/model_seasonal_profile(6)/model_agronomic/model_pest_rules. Verified live: top-3 districts Fazilka 614.9 / Bathinda 563.1 / Mansa 380.4 MT, each dominant_group=Fibre; Punjab forecast 5,152.6 MT with major_states.median_error_pct=8.4 and small_states.median_error_pct=18.8.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend regression: pytest /app/backend/tests/ -v (65 cases, 100% pass). Honesty labels enforced in Ask answers: 'estimated · modeled from official DPPQS data' (district/molecule), 'validated' + '8.4%' + 'low-confidence' (state forecast), 'agronomic decision-support ... not historical sales' (combinations + molecule rankings), 'crop-calendar pattern' (seasonal), 'live ... Open-Meteo' (pest risk). 6 deep-dive districts: Fazilka, Bathinda, Mansa, Sangrur, Muktsar, Ludhiana. Patiala/Delhi/uncovered combos must return honest fallback with NO fabricated numbers. chewing molecule ranking legitimately has only 1 entry (Emamectin benzoate) per data spec — correct, not a bug. System clock June 2026 → warm/humid → Whitefly + YSB + Pink Bollworm score high in live pest risk (expected).",
+  "rca of the issue": "N/A — full feature build verified, all honesty rules respected, no fabricated data anywhere. Map basemap tile issue is preserved-from-iter3 environment limitation, not app code."
+}

@@ -692,6 +692,34 @@ async def model_counts(_: dict = Depends(require_admin)):
     return await get_model_counts(db)
 
 
+@v1.get("/model/combination")
+async def model_combination():
+    """Flagship agronomic combination analysis (Chlorantraniliprole + Thiamethoxam)."""
+    agro = await db.model_agronomic.find_one({}, {"_id": 0})
+    if not agro or not agro.get("combination_example"):
+        raise HTTPException(404, "No combination analysis loaded")
+    return agro["combination_example"]
+
+
+@v1.get("/model/molecule-ranking")
+async def model_molecule_ranking(category: str = "general"):
+    """Agronomic molecule rankings: general | sucking | chewing."""
+    agro = await db.model_agronomic.find_one({}, {"_id": 0})
+    key = {"sucking": "sucking_pest_molecules", "chewing": "chewing_pest_molecules"}.get(
+        category, "general_molecules")
+    return (agro or {}).get(key, [])
+
+
+@v1.get("/model/calibration")
+async def model_calibration():
+    return await db.model_calibrated.find_one({}, {"_id": 0})
+
+
+@v1.get("/model/other-forecasts")
+async def model_other_forecasts():
+    return await db.model_other_forecasts.find({}, {"_id": 0}).to_list(50)
+
+
 # ============= LIVE WEATHER + PEST RISK (Open-Meteo) =============
 @v1.get("/live/pest-risk")
 async def live_pest_risk_all():

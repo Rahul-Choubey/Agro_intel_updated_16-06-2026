@@ -65,20 +65,18 @@ export default function Settings() {
               <div className="text-[10px] text-zinc-500">MT (80% band)</div>
             </div>
             <div className="border border-zinc-800 rounded-sm px-3 py-2" data-testid="model-accuracy">
-              <div className="overline">Median error</div>
-              <div className="font-mono-data text-lg text-emerald-400">~{model.validation?.median_error_pct}%</div>
-              <div className="text-[10px] text-zinc-500">across 13 states</div>
+              <div className="overline">Major-state error</div>
+              <div className="font-mono-data text-lg text-emerald-400">~{model.validation?.major_states?.median_error_pct}%</div>
+              <div className="text-[10px] text-zinc-500">high confidence (incl. Punjab)</div>
             </div>
-            <div className="border border-zinc-800 rounded-sm px-3 py-2" data-testid="model-punjab-error">
-              <div className="overline">Punjab error</div>
-              <div className="font-mono-data text-lg text-emerald-400">
-                ~{(model.validation?.per_state || []).find((s) => s.state === "Punjab")?.error_pct}%
-              </div>
-              <div className="text-[10px] text-zinc-500">backtest 2024-25</div>
+            <div className="border border-zinc-800 rounded-sm px-3 py-2" data-testid="model-small-error">
+              <div className="overline">Small-state error</div>
+              <div className="font-mono-data text-lg text-amber-400">~{model.validation?.small_states?.median_error_pct}%</div>
+              <div className="text-[10px] text-zinc-500">flagged low-confidence</div>
             </div>
           </div>
           <div className="text-[11px] text-zinc-600 font-mono-data mt-3">
-            District &amp; molecule figures are estimates · modeled from official DPPQS data. Seasonal timing is a crop-calendar pattern.
+            District &amp; molecule figures are estimates · modeled from official DPPQS data. Combination recommendations are agronomic decision-support (IRAC/CIBRC). Seasonal timing is a crop-calendar pattern.
           </div>
         </div>
       )}
